@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mood2Music 🎵</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* =====================================================
+           LIGHT MODE
+        ===================================================== */
+
+        :root {
+            --bg1: #f8f6ff;
+            --bg2: #fffaf0;
+
+            --card: rgba(255, 255, 255, 0.58);
+            --border: rgba(255, 255, 255, 0.65);
+
+            --text: #15152a;
+            --muted: #6b7280;
+
+            --accent: #7b61ff;
+            --accent2: #36d6a6;
+
+            --input: rgba(255, 255, 255, 0.75);
+
+            --shadow: rgba(40, 30, 80, 0.12);
+        }
+
+
+        /* =====================================================
+           DARK MODE
+        ===================================================== */
+
+        body.dark {
+
+            --bg1: #080714;
+            --bg2: #15102b;
+
+            --card: rgba(25, 20, 45, 0.60);
+            --border: rgba(255, 255, 255, 0.10);
+
+            --text: #f5f5ff;
+            --muted: #b7b4c9;
+
+            --accent: #9a82ff;
+            --accent2: #42e6b2;
+
+            --input: rgba(255, 255, 255, 0.06);
+
+            --shadow: rgba(0, 0, 0, 0.40);
+        }
+
+
+        /* =====================================================
+           GENERAL
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            font-family: "Poppins", Arial, sans-serif;
+
+            color: var(--text);
+
+            background:
+                radial-gradient(
+                    circle at 10% 20%,
+                    rgba(123, 97, 255, 0.18),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(54, 214, 166, 0.18),
+                    transparent 30%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    var(--bg1),
+                    var(--bg2)
+                );
+
+            transition:
+                background 0.4s ease,
+                color 0.3s ease;
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        header {
+
+            max-width: 1150px;
+
+            margin: auto;
+
+            padding: 30px 20px 10px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+
+        .music-icon {
+
+            width: 65px;
+
+            height: 65px;
+
+            border-radius: 18px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 32px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--accent),
+                    var(--accent2)
+                );
+
+            box-shadow:
+                0 10px 35px var(--shadow);
+        }
+
+
+        .brand-text h1 {
+
+            margin: 0;
+
+            font-family: "Lobster", cursive;
+
+            font-size: 46px;
+
+            color: var(--accent);
+
+            text-shadow:
+                0 5px 20px rgba(123, 97, 255, 0.2);
+        }
+
+
+        .brand-text p {
+
+            margin: 3px 0 0;
+
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           THEME BUTTON
+        ===================================================== */
+
+        .theme-btn {
+
+            border: none;
+
+            padding: 11px 17px;
+
+            border-radius: 30px;
+
+            cursor: pointer;
+
+            font-family: inherit;
+
+            font-weight: 600;
+
+            font-size: 14px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--accent),
+                    var(--accent2)
+                );
+
+            box-shadow:
+                0 8px 25px var(--shadow);
+
+            transition: transform 0.2s ease;
+        }
+
+
+        .theme-btn:hover {
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .container {
+
+            max-width: 1150px;
+
+            margin: 20px auto 60px;
+
+            padding: 20px;
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1fr)
+                350px;
+
+            gap: 24px;
+        }
+
+
+        /* =====================================================
+           GLASS CARD
+        ===================================================== */
+
+        .card {
+
+            background: var(--card);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 22px;
+
+            padding: 25px;
+
+            box-shadow:
+                0 15px 45px var(--shadow);
+
+            backdrop-filter: blur(15px);
+
+            -webkit-backdrop-filter: blur(15px);
+        }
+
+
+        .card + .card {
+
+            margin-top: 20px;
+        }
+
+
+        .card-title {
+
+            margin: 0 0 5px;
+
+            font-size: 25px;
+
+            font-weight: 700;
+        }
+
+
+        .card-subtitle {
+
+            margin: 0 0 22px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           FORM
+        ===================================================== */
+
+        .form-group {
+
+            margin-bottom: 17px;
+        }
+
+
+        label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            color: var(--muted);
+        }
+
+
+        select {
+
+            width: 100%;
+
+            padding: 13px 15px;
+
+            border-radius: 12px;
+
+            border:
+                1px solid var(--border);
+
+            outline: none;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            color: var(--text);
+
+            background: var(--input);
+
+            cursor: pointer;
+        }
+
+
+        body.dark select {
+
+            color: white;
+        }
+
+
+        body.dark select option {
+
+            background: #19142e;
+
+            color: white;
+        }
+
+
+        /* =====================================================
+           MAIN BUTTON
+        ===================================================== */
+
+        .btn {
+
+            border: none;
+
+            border-radius: 13px;
+
+            padding: 13px 20px;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--accent),
+                    var(--accent2)
+                );
+
+            box-shadow:
+                0 10px 25px var(--shadow);
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+
+        .btn:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 15px 30px var(--shadow);
+        }
+
+
+        /* =====================================================
+           VOICE RECORDING
+        ===================================================== */
+
+        .voice-area {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 20px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .record-btn {
+
+            width: 85px;
+
+            height: 85px;
+
+            border-radius: 50%;
+
+            border: none;
+
+            cursor: pointer;
+
+            font-size: 30px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #ff4f81,
+                    #ff8a9b
+                );
+
+            box-shadow:
+                0 12px 35px rgba(
+                    255,
+                    79,
+                    129,
+                    0.25
+                );
+
+            transition:
+                transform 0.2s ease;
+        }
+
+
+        .record-btn:hover {
+
+            transform: scale(1.06);
+        }
+
+
+        .record-btn:disabled {
+
+            opacity: 0.45;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+
+        .stop-btn {
+
+            width: 70px;
+
+            height: 70px;
+
+            border-radius: 50%;
+
+            border: none;
+
+            cursor: pointer;
+
+            font-size: 24px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #ffd166,
+                    #ff9f43
+                );
+
+            transition:
+                transform 0.2s ease;
+        }
+
+
+        .stop-btn:hover {
+
+            transform: scale(1.06);
+        }
+
+
+        .stop-btn:disabled {
+
+            opacity: 0.35;
+
+            cursor: not-allowed;
+        }
+
+
+        #status {
+
+            margin-top: 15px;
+
+            font-size: 14px;
+
+            color: var(--muted);
+
+            min-height: 22px;
+        }
+
+
+        /* =====================================================
+           RECORDING ANIMATION
+        ===================================================== */
+
+        .recording {
+
+            animation:
+                recordingPulse 1.2s
+                infinite;
+        }
+
+
+        @keyframes recordingPulse {
+
+            0% {
+
+                transform: scale(1);
+
+                box-shadow:
+                    0 0 0 0
+                    rgba(255, 79, 129, 0.5);
+            }
+
+            70% {
+
+                transform: scale(1.05);
+
+                box-shadow:
+                    0 0 0 20px
+                    rgba(255, 79, 129, 0);
+            }
+
+            100% {
+
+                transform: scale(1);
+
+                box-shadow:
+                    0 0 0 0
+                    rgba(255, 79, 129, 0);
+            }
+        }
+
+
+        /* =====================================================
+           QUICK PICKS
+        ===================================================== */
+
+        .quick-pick {
+
+            padding: 15px;
+
+            border-radius: 15px;
+
+            margin-bottom: 12px;
+
+            background:
+                rgba(255, 255, 255, 0.12);
+
+            border:
+                1px solid var(--border);
+        }
+
+
+        .quick-pick h4 {
+
+            margin: 0 0 5px;
+
+            font-size: 15px;
+        }
+
+
+        .quick-pick p {
+
+            margin: 0;
+
+            font-size: 12px;
+
+            color: var(--muted);
+        }
+
+
+        /* =====================================================
+           FEATURES
+        ===================================================== */
+
+        .feature {
+
+            display: flex;
+
+            gap: 12px;
+
+            align-items: center;
+
+            margin: 15px 0;
+        }
+
+
+        .feature-icon {
+
+            width: 38px;
+
+            height: 38px;
+
+            border-radius: 11px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(123,97,255,0.2),
+                    rgba(54,214,166,0.2)
+                );
+        }
+
+
+        .feature span {
+
+            font-size: 13px;
+
+            color: var(--muted);
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+
+            text-align: center;
+
+            padding: 20px;
+
+            color: var(--muted);
+
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 850px) {
+
+            header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+
+            .container {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .brand-text h1 {
+
+                font-size: 38px;
+            }
+        }
+
+
+        @media (max-width: 500px) {
+
+            .voice-area {
+
+                justify-content: center;
+            }
+
+
+            .card {
+
+                padding: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header>
+
+    <div class="brand">
+
+        <div class="music-icon">
+            🎵
+        </div>
+
+        <div class="brand-text">
+
+            <h1>Mood2Music</h1>
+
+            <p>
+                Your mood. Your music. Your moment.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <button
+        class="theme-btn"
+        id="themeButton"
+        onclick="toggleTheme()"
+    >
+        🌙 Dark Mode
+    </button>
+
+</header>
+
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<div class="container">
+
+
+    <!-- =====================================================
+         LEFT COLUMN
+    ====================================================== -->
+
+    <div>
+
+
+        <!-- TEXT MOOD -->
+
+        <div class="card">
+
+            <h2 class="card-title">
+                📝 Tell us your mood
+            </h2>
+
+            <p class="card-subtitle">
+                Choose your mood and we'll find music that matches it.
+            </p>
+
+
+            <form
+                action="/recommend_text"
+                method="POST"
+            >
+
+
+                <!-- MOOD -->
+
+                <div class="form-group">
+
+                    <label for="mood">
+                        How are you feeling?
+                    </label>
+
+                    <select
+                        id="mood"
+                        name="mood"
+                        required
+                    >
+
+                        <option value="happy">
+                            😊 Happy
+                        </option>
+
+                        <option value="sad">
+                            😔 Sad
+                        </option>
+
+                        <option value="angry">
+                            😡 Angry
+                        </option>
+
+                        <option value="jolly">
+                            😄 Jolly
+                        </option>
+
+                        <option value="calm">
+                            😌 Calm
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- DEPTH -->
+
+                <div class="form-group">
+
+                    <label for="depth">
+                        🎚️ Mood intensity
+                    </label>
+
+                    <select
+                        id="depth"
+                        name="depth"
+                    >
+
+                        <option value="low">
+                            Low
+                        </option>
+
+                        <option
+                            value="medium"
+                            selected
+                        >
+                            Medium
+                        </option>
+
+                        <option value="high">
+                            High
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- LANGUAGE -->
+
+                <div class="form-group">
+
+                    <label for="language">
+                        🌍 Song language
+                    </label>
+
+                    <select
+                        id="language"
+                        name="language"
+                    >
+
+                        <option value="Hindi">
+                            🇮🇳 Hindi
+                        </option>
+
+                        <option
+                            value="Punjabi"
+                            selected
+                        >
+                            💚 Punjabi
+                        </option>
+
+                        <option value="English">
+                            🇬🇧 English
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    class="btn"
+                    type="submit"
+                >
+                    🎧 Get Recommendations
+                </button>
+
+            </form>
+
+        </div>
+
+
+
+        <!-- =================================================
+             VOICE MOOD
+        ================================================== -->
+
+        <div class="card">
+
+
+            <h2 class="card-title">
+                🎤 Let your voice choose
+            </h2>
+
+
+            <p class="card-subtitle">
+                Speak naturally and let AI detect your mood.
+            </p>
+
+
+            <!-- LANGUAGE -->
+
+            <div class="form-group">
+
+                <label for="voice-language">
+                    🌍 Song language
+                </label>
+
+                <select
+                    id="voice-language"
+                >
+
+                    <option value="Hindi">
+                        🇮🇳 Hindi
+                    </option>
+
+                    <option
+                        value="Punjabi"
+                        selected
+                    >
+                        💚 Punjabi
+                    </option>
+
+                    <option value="English">
+                        🇬🇧 English
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- RECORDING -->
+
+            <div class="voice-area">
+
+                <button
+                    type="button"
+                    id="recordButton"
+                    class="record-btn"
+                    title="Start recording"
+                >
+                    🎤
+                </button>
+
+
+                <button
+                    type="button"
+                    id="stopButton"
+                    class="stop-btn"
+                    disabled
+                    title="Stop recording"
+                >
+                    ⛔
+                </button>
+
+
+                <div>
+
+                    <strong>
+                        Voice recording
+                    </strong>
+
+                    <p class="muted">
+                        Speak for 3–8 seconds.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="status">
+                Ready to record 🎙️
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         RIGHT COLUMN
+    ====================================================== -->
+
+    <aside>
+
+
+        <!-- QUICK PICKS -->
+
+        <div class="card">
+
+            <h3 class="card-title">
+                ✨ Mood2Music
+            </h3>
+
+            <p class="card-subtitle">
+                Music made around your mood.
+            </p>
+
+
+            <div class="quick-pick">
+
+                <h4>
+                    💚 Punjabi Vibes
+                </h4>
+
+                <p>
+                    Energetic Punjabi music for a happy mood.
+                </p>
+
+            </div>
+
+
+            <div class="quick-pick">
+
+                <h4>
+                    🌸 Hindi Melodies
+                </h4>
+
+                <p>
+                    Soft Hindi songs for calm moments.
+                </p>
+
+            </div>
+
+
+            <div class="quick-pick">
+
+                <h4>
+                    ⚡ English Energy
+                </h4>
+
+                <p>
+                    Feel-good English songs to boost your energy.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FEATURES -->
+
+        <div class="card">
+
+            <h3 class="card-title">
+                💜 How it works
+            </h3>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    📝
+                </div>
+
+                <span>
+                    Tell Mood2Music how you feel.
+                </span>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🎤
+                </div>
+
+                <span>
+                    Or speak and let AI analyze your voice.
+                </span>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🤖
+                </div>
+
+                <span>
+                    AI detects your emotional mood.
+                </span>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🎧
+                </div>
+
+                <span>
+                    Get songs from Spotify and YouTube.
+                </span>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+</div>
+
+
+
+<footer>
+
+    Made with 💜 for music lovers · Mood2Music 🎵
+
+</footer>
+
+
+
+<script>
+
+/* =========================================================
+   DARK / LIGHT MODE
+========================================================= */
+
+function toggleTheme() {
+
+    document.body.classList.toggle("dark");
+
+    const button =
+        document.getElementById("themeButton");
+
+
+    if (document.body.classList.contains("dark")) {
+
+        button.textContent =
+            "☀️ Light Mode";
+
+        localStorage.setItem(
+            "mood2music_theme",
+            "dark"
+        );
+
+    } else {
+
+        button.textContent =
+            "🌙 Dark Mode";
+
+        localStorage.setItem(
+            "mood2music_theme",
+            "light"
+        );
+    }
+}
+
+
+/* =========================================================
+   LOAD SAVED THEME
+========================================================= */
+
+const savedTheme =
+    localStorage.getItem(
+        "mood2music_theme"
+    );
+
+
+if (savedTheme === "dark") {
+
+    document.body.classList.add("dark");
+
+    document.getElementById(
+        "themeButton"
+    ).textContent = "☀️ Light Mode";
+}
+
+
+
+/* =========================================================
+   VOICE RECORDING
+========================================================= */
+
+let mediaRecorder = null;
+
+let audioChunks = [];
+
+
+const recordButton =
+    document.getElementById(
+        "recordButton"
+    );
+
+
+const stopButton =
+    document.getElementById(
+        "stopButton"
+    );
+
+
+const status =
+    document.getElementById(
+        "status"
+    );
+
+
+/* =========================================================
+   START RECORDING
+========================================================= */
+
+recordButton.addEventListener(
+    "click",
+    async function() {
+
+        try {
+
+            const stream =
+                await navigator.mediaDevices
+                .getUserMedia({
+                    audio: true
+                });
+
+
+            audioChunks = [];
+
+
+            /*
+             * Let the browser choose its
+             * supported recording format.
+             */
+
+            let options = {};
+
+            if (
+                MediaRecorder.isTypeSupported(
+                    "audio/webm;codecs=opus"
+                )
+            ) {
+
+                options.mimeType =
+                    "audio/webm;codecs=opus";
+
+            } else if (
+                MediaRecorder.isTypeSupported(
+                    "audio/webm"
+                )
+            ) {
+
+                options.mimeType =
+                    "audio/webm";
+
+            }
+
+
+            mediaRecorder =
+                new MediaRecorder(
+                    stream,
+                    options
+                );
+
+
+            mediaRecorder.ondataavailable =
+                function(event) {
+
+                    if (
+                        event.data &&
+                        event.data.size > 0
+                    ) {
+
+                        audioChunks.push(
+                            event.data
+                        );
+                    }
+                };
+
+
+            mediaRecorder.onstop =
+                async function() {
+
+                    await sendRecording(
+                        stream
+                    );
+                };
+
+
+            mediaRecorder.start();
+
+
+            recordButton.disabled =
+                true;
+
+            stopButton.disabled =
+                false;
+
+
+            recordButton.classList.add(
+                "recording"
+            );
+
+
+            status.textContent =
+                "🔴 Recording... Speak now!";
+
+
+        } catch (error) {
+
+            console.error(error);
+
+            status.textContent =
+                "❌ Microphone access failed. Please allow microphone permission.";
+
+        }
+
+    }
+);
+
+
+
+/* =========================================================
+   STOP RECORDING
+========================================================= */
+
+stopButton.addEventListener(
+    "click",
+    function() {
+
+        if (!mediaRecorder) {
+            return;
+        }
+
+
+        if (
+            mediaRecorder.state !==
+            "inactive"
+        ) {
+
+            mediaRecorder.stop();
+        }
+
+
+        recordButton.disabled =
+            false;
+
+        stopButton.disabled =
+            true;
+
+
+        recordButton.classList.remove(
+            "recording"
+        );
+
+
+        status.textContent =
+            "⏳ Processing your voice...";
+
+    }
+);
+
+
+
+/* =========================================================
+   SEND RECORDING TO FLASK
+========================================================= */
+
+async function sendRecording(stream) {
+
+    try {
+
+        /*
+         * Stop microphone.
+         */
+
+        stream.getTracks().forEach(
+            function(track) {
+                track.stop();
+            }
+        );
+
+
+        /*
+         * Determine actual browser format.
+         */
+
+        let mimeType =
+            mediaRecorder.mimeType ||
+            "audio/webm";
+
+
+        /*
+         * Create audio Blob.
+         */
+
+        const blob =
+            new Blob(
+                audioChunks,
+                {
+                    type: mimeType
+                }
+            );
+
+
+        /*
+         * Create form data.
+         */
+
+        const formData =
+            new FormData();
+
+
+        formData.append(
+            "voice",
+            blob,
+            "voice.webm"
+        );
+
+
+        const language =
+            document.getElementById(
+                "voice-language"
+            ).value;
+
+
+        formData.append(
+            "language",
+            language
+        );
+
+
+        status.textContent =
+            "🤖 AI is analyzing your mood...";
+
+
+        /*
+         * Send to Flask.
+         */
+
+        const response =
+            await fetch(
+                "/recommend_voice",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+        /*
+         * Check for server error.
+         */
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Server error: " +
+                response.status
+            );
+        }
+
+
+        /*
+         * Get results page.
+         */
+
+        const html =
+            await response.text();
+
+
+        /*
+         * Replace current page
+         * with results page.
+         */
+
+        document.open();
+
+        document.write(html);
+
+        document.close();
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        status.textContent =
+            "❌ Something went wrong while analyzing your voice.";
+
+        recordButton.disabled =
+            false;
+
+        stopButton.disabled =
+            true;
+    }
+
+}
+
+</script>
+
+
+</body>
+</html>
